@@ -152,7 +152,6 @@ Explore the live application to see the customer storefront and admin dashboard.
 **Live Preview:**  
 https://medpulse-care-demo-seven.vercel.app/
 
-> Screenshots can be added here as the project UI evolves.
 
 ---
 
