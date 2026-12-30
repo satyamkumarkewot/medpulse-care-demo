@@ -187,7 +187,7 @@ markdown
 ![Admin Dashboard](docs/admin-dashboard.png)
 
 
-Only include screenshots that are actually present in the repository.
+
 
 ## Contributing
 
