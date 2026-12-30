@@ -177,12 +177,17 @@ These are possible next steps, not features claimed as already implemented:
 
 Add screenshots of the running application here. For example:
 
-```markdown
-![Customer Dashboard](docs/screenshots/customer-dashboard.png)
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
-```
+markdown
+## 📸 Screenshots
 
-Only include screenshots that are actually present in the repository.
+### Customer Dashboard
+![Customer Dashboard](docs/customer-dashboard.png)
+
+### Admin Dashboard
+![Admin Dashboard](docs/admin-dashboard.png)
+
+
+
 
 ## Contributing
 
