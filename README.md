@@ -5,6 +5,7 @@ A responsive pharmacy and polyclinic management demo built with React 19, Vite, 
 > **Project type:** Frontend demo  
 > **Status:** Demo / prototype  
 > **Repository:** https://github.com/satyamkumarkewot/medpulse-care-demo
+> **Live URL:** https://medpulse-care-demo-seven.vercel.app/
 
 ## Overview
 
