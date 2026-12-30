@@ -5,7 +5,7 @@ import { DoctorCard } from './DoctorCard';
 import { BookTokenModal } from './BookTokenModal';
 
 const SHIFT_FILTERS = [
-  { key: 'all', label: 'All Doctors' },
+  { key: 'all', label: 'All' },
   { key: 'sitting_now', label: 'Sitting Now' },
   { key: 'morning', label: 'Morning Shift' },
   { key: 'evening', label: 'Evening Shift' },
@@ -59,45 +59,73 @@ export function DoctorSchedule() {
         </div>
 
         {/* Filters */}
-        <div className="mt-6 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-            {SHIFT_FILTERS.map((f) => {
-              const active = shiftFilter === f.key;
-              return (
-                <button
-                  key={f.key}
-                  type="button"
-                  onClick={() => setShiftFilter(f.key)}
-                  className={`shrink-0 rounded-full px-4 py-2 text-xs font-bold transition ${
-                    active
-                      ? 'bg-teal-700 text-white shadow-sm'
-                      : 'bg-slate-100 text-slate-600 hover:bg-teal-50 hover:text-teal-800'
-                  }`}
-                >
-                  {f.label}
-                </button>
-              );
-            })}
+        <div className="relative z-20 mt-6 space-y-3">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter doctors by shift">
+              {SHIFT_FILTERS.map((f) => {
+                const active = shiftFilter === f.key;
+                return (
+                  <button
+                    key={f.key}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setShiftFilter(f.key)}
+                    className={`min-h-[40px] cursor-pointer select-none touch-manipulation rounded-full px-3.5 py-2 text-sm font-medium transition ${
+                      active
+                        ? 'bg-teal-700 text-white shadow-sm'
+                        : 'bg-slate-100 text-slate-700 hover:bg-teal-50 hover:text-teal-800'
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-wrap gap-2" role="group" aria-label="Filter doctors by specialty">
+              {specialties.map((spec) => {
+                const active = specialtyFilter === spec;
+                return (
+                  <button
+                    key={spec}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setSpecialtyFilter(spec)}
+                    className={`min-h-[40px] cursor-pointer select-none touch-manipulation rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
+                      active
+                        ? 'border-teal-700 bg-teal-700 text-white shadow-sm'
+                        : 'border-slate-200 bg-white text-slate-700 hover:border-teal-300 hover:text-teal-800'
+                    }`}
+                  >
+                    {spec}
+                  </button>
+                );
+              })}
+            </div>
           </div>
 
-          <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
-            {specialties.map((spec) => {
-              const active = specialtyFilter === spec;
-              return (
-                <button
-                  key={spec}
-                  type="button"
-                  onClick={() => setSpecialtyFilter(spec)}
-                  className={`shrink-0 rounded-xl border px-3 py-1.5 text-xs font-semibold transition ${
-                    active
-                      ? 'border-teal-600 bg-[#F0FDFA] text-teal-800'
-                      : 'border-slate-200 bg-white text-slate-600 hover:border-teal-200 hover:text-teal-800'
-                  }`}
-                >
-                  {spec}
-                </button>
-              );
-            })}
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+            <p className="font-semibold text-slate-600 tabular-nums">
+              Showing {filtered.length} {filtered.length === 1 ? 'doctor' : 'doctors'}
+              {shiftFilter !== 'all' || specialtyFilter !== 'All' ? (
+                <span className="font-normal text-slate-400">
+                  {' '}
+                  of {doctors.length}
+                </span>
+              ) : null}
+            </p>
+            {(shiftFilter !== 'all' || specialtyFilter !== 'All') && (
+              <button
+                type="button"
+                onClick={() => {
+                  setShiftFilter('all');
+                  setSpecialtyFilter('All');
+                }}
+                className="cursor-pointer touch-manipulation font-bold text-teal-700 hover:text-teal-900 hover:underline"
+              >
+                Reset filters
+              </button>
+            )}
           </div>
         </div>
 

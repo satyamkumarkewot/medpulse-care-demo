@@ -263,19 +263,38 @@ export const calculateInvoiceTotals = (items = []) => {
 };
 
 /**
- * Prints only the targeted modal document ('token' or 'invoice').
+ * Prints only the targeted portal document ('token' or 'invoice').
+ * Waits 150ms so mobile browsers (Chrome Android / Safari iOS) finish
+ * painting the portal before opening Save-as-PDF / Print dialog, and cleans
+ * up on `afterprint` rather than a short timer that could blank the preview.
  */
+let activePrintCleanup = null;
+let activePrintTimer = null;
+
 export const printDocument = (mode) => {
+  if (activePrintTimer) {
+    clearTimeout(activePrintTimer);
+    activePrintTimer = null;
+  }
+  if (activePrintCleanup) {
+    window.removeEventListener('afterprint', activePrintCleanup);
+    activePrintCleanup = null;
+  }
+
   document.body.setAttribute('data-print-mode', mode);
+
   const cleanup = () => {
     document.body.removeAttribute('data-print-mode');
     window.removeEventListener('afterprint', cleanup);
+    if (activePrintCleanup === cleanup) activePrintCleanup = null;
   };
+  activePrintCleanup = cleanup;
   window.addEventListener('afterprint', cleanup);
-  requestAnimationFrame(() => {
+
+  activePrintTimer = setTimeout(() => {
+    activePrintTimer = null;
     window.print();
-    setTimeout(cleanup, 1500);
-  });
+  }, 150);
 };
 
 /**

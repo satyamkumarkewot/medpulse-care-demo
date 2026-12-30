@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
   Printer,
@@ -31,10 +31,10 @@ function InvoiceSheet({ invoice, forPrint = false }) {
     >
       {/* Store Letterhead — balanced padding & overflow:visible to prevent clipping */}
       <div
-        className={`print-keep-together bg-teal-800 px-6 py-5 text-white ${
+        className={`print-keep-together bg-teal-800 text-white ${
           forPrint
-            ? 'rounded-t-xl flex flex-row items-start justify-between gap-6'
-            : 'flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between'
+            ? 'rounded-t-xl flex flex-row items-start justify-between gap-6 px-6 py-5'
+            : 'flex flex-col gap-4 px-4 py-4 sm:flex-row sm:items-start sm:justify-between sm:px-6 sm:py-5'
         }`}
         style={{ overflow: 'visible' }}
       >
@@ -81,8 +81,8 @@ function InvoiceSheet({ invoice, forPrint = false }) {
 
       {/* Patient & Doctor Meta */}
       <div
-        className={`print-keep-together grid gap-4 border-b border-slate-200 bg-[#F0FDFA]/80 px-6 py-3.5 text-xs ${
-          forPrint ? 'grid-cols-3' : 'grid-cols-1 sm:grid-cols-3'
+        className={`print-keep-together grid gap-4 border-b border-slate-200 bg-[#F0FDFA]/80 text-xs ${
+          forPrint ? 'grid-cols-3 px-6 py-3.5' : 'grid-cols-1 px-4 py-3 sm:grid-cols-3 sm:px-6 sm:py-3.5'
         }`}
       >
         <div>
@@ -114,10 +114,15 @@ function InvoiceSheet({ invoice, forPrint = false }) {
       </div>
 
       {/* Itemized GST Table (no scroll clipping in print mode) */}
+      {!forPrint && (
+        <p className="border-b border-slate-100 bg-slate-50/70 px-4 py-1.5 text-[11px] font-medium text-teal-700 sm:hidden">
+          Swipe table left/right to view all GST columns →
+        </p>
+      )}
       <div className={forPrint ? 'w-full' : 'overflow-x-auto'}>
         <table
           className={`w-full border-collapse text-left text-xs ${
-            forPrint ? '' : 'min-w-[600px]'
+            forPrint ? '' : 'min-w-[620px]'
           }`}
         >
           <thead>
@@ -167,8 +172,8 @@ function InvoiceSheet({ invoice, forPrint = false }) {
 
       {/* GST Breakup & Grand Total Summary */}
       <div
-        className={`print-keep-together grid gap-5 border-t border-slate-200 bg-slate-50/70 px-6 py-4 ${
-          forPrint ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-2'
+        className={`print-keep-together grid gap-5 border-t border-slate-200 bg-slate-50/70 ${
+          forPrint ? 'grid-cols-2 px-6 py-4' : 'grid-cols-1 px-4 py-4 sm:grid-cols-2 sm:px-6'
         }`}
       >
         <div className="space-y-2 text-[11px] text-slate-600">
@@ -224,10 +229,10 @@ function InvoiceSheet({ invoice, forPrint = false }) {
 
       {/* Dispensed & Verified By Footer */}
       <div
-        className={`print-keep-together flex gap-2 border-t border-slate-200 bg-white px-6 py-3.5 text-xs rounded-b-xl ${
+        className={`print-keep-together flex gap-2 border-t border-slate-200 bg-white text-xs rounded-b-xl ${
           forPrint
-            ? 'flex-row items-center justify-between'
-            : 'flex-col sm:flex-row sm:items-center sm:justify-between'
+            ? 'flex-row items-center justify-between px-6 py-3.5'
+            : 'flex-col px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6'
         }`}
       >
         <div className="flex items-center gap-2.5">
@@ -254,6 +259,15 @@ function InvoiceSheet({ invoice, forPrint = false }) {
 
 export function TaxInvoiceModal({ invoice, onClose }) {
   const { addToast } = useStore();
+
+  useEffect(() => {
+    if (!invoice && typeof document !== 'undefined') {
+      if (document.body.getAttribute('data-print-mode') === 'invoice') {
+        document.body.removeAttribute('data-print-mode');
+      }
+    }
+  }, [invoice]);
+
   if (!invoice) return null;
 
   const shareText = [
@@ -267,6 +281,10 @@ export function TaxInvoiceModal({ invoice, onClose }) {
     `Dispensed By: ${invoice.dispensedBy}`,
   ].join('\n');
 
+  const handlePrintInvoice = () => {
+    printDocument('invoice');
+  };
+
   return (
     <>
       <Modal
@@ -275,26 +293,28 @@ export function TaxInvoiceModal({ invoice, onClose }) {
         title={`Tax Invoice — ${invoice.id}`}
         subtitle="Authentic Indian Pharmacy GST Invoice (Print or Save as 1-Page A4 PDF)"
         maxWidth="max-w-3xl"
+        panelClassName="w-[95vw] max-h-[85vh]"
+        bodyClassName="p-4 sm:p-6"
       >
         <div className="space-y-4">
           <InvoiceSheet invoice={invoice} forPrint={false} />
 
           {/* Action Buttons (never inside print portal) */}
-          <div className="no-print flex flex-wrap items-center justify-end gap-2.5 pt-1">
+          <div className="no-print flex flex-col-reverse gap-2.5 pt-1 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end">
             <a
               href={buildWhatsAppUrl(shareText, invoice.phone)}
               onClick={(e) => handleDemoWhatsAppClick(e, invoice.phone, addToast, 'Share Bill on WhatsApp')}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-emerald-700 sm:w-auto"
             >
               <MessageCircle className="h-4 w-4" />
               Share Bill on WhatsApp
             </a>
             <button
               type="button"
-              onClick={() => printDocument('invoice')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-teal-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal-800"
+              onClick={handlePrintInvoice}
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-teal-700 px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-teal-800 sm:w-auto"
             >
               <Printer className="h-4 w-4" />
               Download PDF / Print Invoice
