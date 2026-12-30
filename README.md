@@ -2,10 +2,10 @@
 
 A responsive pharmacy and polyclinic management demo built with React 19, Vite, and Tailwind CSS. MedPulse Care brings a customer-facing pharmacy experience and a store administration workspace together in one interactive frontend.
 
-> **Project type:** Frontend demo  
-> **Status:** Demo / prototype  
-> **Repository:** https://github.com/satyamkumarkewot/medpulse-care-demo
-
+> **Project type:** Frontend demo<br>
+> **Status:** Demo / prototype<br>
+> **Repository:** https://github.com/satyamkumarkewot/medpulse-care-demo<br>
+> **Live URL:** https://medpulse-care-demo-seven.vercel.app
 ## Overview
 
 MedPulse Care is a demo platform for a neighbourhood pharmacy and polyclinic. Customers can explore medicine availability, view doctor schedules, contact pharmacy staff, look up invoices, and explore lab services. Store staff can switch to an administration workspace to manage inventory, billing, doctors, staff, and customer inquiries.
