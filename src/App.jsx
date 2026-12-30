@@ -13,9 +13,10 @@ import { LabServices } from './components/customer/LabServices';
 import { Footer } from './components/customer/Footer';
 import { AskDrawer } from './components/customer/AskDrawer';
 import { AdminLayout } from './components/admin/AdminLayout';
+import { AdminLogin } from './components/admin/AdminLogin';
 
 export default function App() {
-  const { activeView } = useStore();
+  const { activeView, isAdminAuthenticated } = useStore();
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [categoryFilter, setCategoryFilter] = useState('All');
@@ -57,8 +58,10 @@ export default function App() {
           <Footer />
           <AskDrawer />
         </>
-      ) : (
+      ) : activeView === 'admin' && isAdminAuthenticated ? (
         <AdminLayout />
+      ) : (
+        <AdminLogin />
       )}
 
       <ToastContainer />

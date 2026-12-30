@@ -8,6 +8,7 @@ import {
   MessageSquareText,
   RotateCcw,
   ExternalLink,
+  LogOut,
   Menu,
   X,
   ShieldCheck,
@@ -23,7 +24,7 @@ import { StaffControlTab } from './StaffControlTab';
 import { InquiriesTab } from './InquiriesTab';
 
 export function AdminLayout() {
-  const { adminTab, setAdminTab, setActiveView, stats, resetDemoData } = useStore();
+  const { adminTab, setAdminTab, setActiveView, logoutAdmin, stats, resetDemoData } = useStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [confirmResetOpen, setConfirmResetOpen] = useState(false);
 
@@ -205,24 +206,33 @@ export function AdminLayout() {
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">
           {/* Top Bar */}
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 min-w-0">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 lg:hidden"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 lg:hidden"
                 aria-label="Open admin menu"
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div>
-                <h1 className="text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
+              <div className="min-w-0">
+                <h1 className="truncate text-xl font-extrabold tracking-tight text-slate-900 sm:text-2xl">
                   {currentTabMeta.label}
                 </h1>
-                <p className="text-xs font-medium text-slate-500">
+                <p className="truncate text-xs font-medium text-slate-500">
                   {STORE_CONFIG.brandName} • Changes reflect immediately for patients
                 </p>
               </div>
             </div>
+
+            <button
+              type="button"
+              onClick={logoutAdmin}
+              className="inline-flex shrink-0 cursor-pointer touch-manipulation items-center gap-1.5 rounded-xl border border-rose-200 bg-white px-3.5 py-2 text-xs font-bold text-rose-700 shadow-sm whitespace-nowrap transition hover:border-rose-300 hover:bg-rose-50"
+            >
+              <LogOut className="h-3.5 w-3.5 shrink-0" />
+              <span>Logout</span>
+            </button>
 
             {/* Mobile quick tab pills */}
             <div className="flex w-full items-center gap-1.5 overflow-x-auto no-scrollbar lg:hidden">

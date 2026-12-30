@@ -7,6 +7,7 @@ import {
   Clock,
   ShieldCheck,
   LayoutDashboard,
+  Lock,
   MessageCircle,
   RotateCcw,
 } from 'lucide-react';
@@ -15,7 +16,7 @@ import { useStore } from '../../context/StoreContext';
 import { buildWhatsAppUrl, handleDemoWhatsAppClick, isMaskedDemoPhone } from '../../utils/helpers';
 
 export function Footer() {
-  const { setActiveView, resetDemoData, addToast } = useStore();
+  const { isAdminAuthenticated, openAdminPortal, resetDemoData, addToast } = useStore();
 
   const handlePhoneClick = (e) => {
     if (isMaskedDemoPhone(STORE_CONFIG.phoneDisplay)) {
@@ -125,13 +126,22 @@ export function Footer() {
               <button
                 type="button"
                 onClick={() => {
-                  setActiveView('admin');
+                  openAdminPortal();
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-teal-500"
+                className="inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-teal-600 px-3 py-2 text-xs font-bold text-white transition hover:bg-teal-500"
               >
-                <LayoutDashboard className="h-3.5 w-3.5" />
-                Open Store Admin Demo
+                {isAdminAuthenticated ? (
+                  <>
+                    <LayoutDashboard className="h-3.5 w-3.5" />
+                    Open Admin Dashboard
+                  </>
+                ) : (
+                  <>
+                    <Lock className="h-3.5 w-3.5" />
+                    Admin Login
+                  </>
+                )}
               </button>
               <button
                 type="button"

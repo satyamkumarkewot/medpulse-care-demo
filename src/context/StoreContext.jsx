@@ -15,6 +15,30 @@ import { calculateInvoiceTotals, deriveStatusFromQty } from '../utils/helpers';
 
 const StoreContext = createContext(null);
 const STORAGE_KEY = STORE_CONFIG.demo.storageKey;
+const ADMIN_AUTH_KEY = 'medpulse_admin_auth';
+const ADMIN_VIEW_KEY = 'medpulse_admin_view';
+
+export const ADMIN_DEMO_EMAIL = 'admin@medpulse.in';
+export const ADMIN_DEMO_PASSWORD = 'admin123';
+
+const readAdminSession = () => {
+  try {
+    return sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true';
+  } catch {
+    return false;
+  }
+};
+
+const readInitialView = () => {
+  try {
+    if (sessionStorage.getItem(ADMIN_AUTH_KEY) === 'true') {
+      return sessionStorage.getItem(ADMIN_VIEW_KEY) === 'admin' ? 'admin' : 'customer';
+    }
+  } catch {
+    // ignore
+  }
+  return 'customer';
+};
 
 const getInitialSeed = () => ({
   medicines: SEED_MEDICINES,
@@ -64,12 +88,44 @@ const STAFF_ACCENTS = [
 
 export function StoreProvider({ children }) {
   const [data, setData] = useState(loadState);
-  const [activeView, setActiveView] = useState('customer'); // 'customer' | 'admin'
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState(readAdminSession);
+  const [activeView, setActiveViewState] = useState(readInitialView); // 'customer' | 'admin_login' | 'admin'
   // 'overview' | 'inventory' | 'billing' | 'doctors' | 'staff' | 'inquiries'
   const [adminTab, setAdminTab] = useState('overview');
   const [askDrawerOpen, setAskDrawerOpen] = useState(false);
   const [askPrefill, setAskPrefill] = useState('');
   const [toasts, setToasts] = useState([]);
+
+  const setActiveView = useCallback(
+    (nextView) => {
+      if (nextView === 'admin' && !isAdminAuthenticated) {
+        setActiveViewState('admin_login');
+        return;
+      }
+      if (nextView === 'admin_login' && isAdminAuthenticated) {
+        setActiveViewState('admin');
+        try {
+          sessionStorage.setItem(ADMIN_VIEW_KEY, 'admin');
+        } catch {
+          // ignore
+        }
+        return;
+      }
+      setActiveViewState(nextView);
+      if (isAdminAuthenticated && (nextView === 'admin' || nextView === 'customer')) {
+        try {
+          sessionStorage.setItem(ADMIN_VIEW_KEY, nextView);
+        } catch {
+          // ignore
+        }
+      }
+    },
+    [isAdminAuthenticated]
+  );
+
+  const openAdminPortal = useCallback(() => {
+    setActiveView(isAdminAuthenticated ? 'admin' : 'admin_login');
+  }, [isAdminAuthenticated, setActiveView]);
 
   // Persist to localStorage on every data change
   useEffect(() => {
@@ -691,6 +747,42 @@ const normalizeList = (val) => {
     setAskDrawerOpen(true);
   }, []);
 
+  const loginAdmin = useCallback(
+    (email, password) => {
+      const normalizedEmail = String(email || '').trim().toLowerCase();
+      if (normalizedEmail === ADMIN_DEMO_EMAIL && password === ADMIN_DEMO_PASSWORD) {
+        try {
+          sessionStorage.setItem(ADMIN_AUTH_KEY, 'true');
+          sessionStorage.setItem(ADMIN_VIEW_KEY, 'admin');
+        } catch {
+          // ignore
+        }
+        setIsAdminAuthenticated(true);
+        setActiveViewState('admin');
+        addToast('Signed in to Store Admin Panel');
+        return { ok: true };
+      }
+      return {
+        ok: false,
+        error: 'Invalid Admin ID or Password. Check the Demo Access Credentials below.',
+      };
+    },
+    [addToast]
+  );
+
+  const logoutAdmin = useCallback(() => {
+    try {
+      sessionStorage.removeItem(ADMIN_AUTH_KEY);
+      sessionStorage.removeItem(ADMIN_VIEW_KEY);
+    } catch {
+      // ignore
+    }
+    setIsAdminAuthenticated(false);
+    setActiveViewState('customer');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    addToast('Logged out of Store Admin Panel', 'info');
+  }, [addToast]);
+
   const resetDemoData = useCallback(() => {
     const fresh = getInitialSeed();
     setData(fresh);
@@ -808,6 +900,10 @@ const normalizeList = (val) => {
       stats,
       activeView,
       setActiveView,
+      isAdminAuthenticated,
+      loginAdmin,
+      logoutAdmin,
+      openAdminPortal,
       adminTab,
       setAdminTab,
       askDrawerOpen,
@@ -843,6 +939,11 @@ const normalizeList = (val) => {
       activeCounterStaff,
       stats,
       activeView,
+      setActiveView,
+      isAdminAuthenticated,
+      loginAdmin,
+      logoutAdmin,
+      openAdminPortal,
       adminTab,
       askDrawerOpen,
       askPrefill,
