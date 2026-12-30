@@ -45,9 +45,9 @@ Local pharmacies and polyclinics often rely on manual registers or disconnected 
 
 ## 🏗️ System Architecture Diagram
 
-MedPulse Care uses a **Single Source of Truth** frontend architecture powered by React Context and `localStorage`. Switching the top navbar toggle between **Customer** and **Store Admin (Demo)** updates the entire application state instantaneously without external backend latency.
+MedPulse Care uses a Single Source of Truth frontend architecture powered by React Context and `localStorage`. Switching between the Customer Storefront and Store Admin Panel updates the entire application state instantaneously without external backend latency.
 
-```mermaid
+mermaid
 flowchart TD
     subgraph ConfigLayer["1. White-Label & Seed Data Layer"]
         SC["src/config/storeConfig.js<br/>(Store Name, Tagline, GSTIN, DL No., Hours)"]
@@ -62,52 +62,33 @@ flowchart TD
 
     subgraph CustomerUI["3A. Customer Storefront View"]
         C1["Hero Live Medicine Search &<br/>Same-Salt Substitute Suggestions"]
-        C2["Today's Doctor Schedule &<br/>OPD Token Booking Modal"]
+        C2["Live Doctor OPD Board &<br/>Online Token Booking"]
         C3["Online GST Invoice Lookup &<br/>1-Page A4 Print Portal"]
-        C4["On-Duty Chemists Directory &<br/>Full Profile / Contact Modal"]
-        C5["Ask Pharmacist Drawer &<br/>Prescription Photo Upload"]
-        C6["Lab Checkup Packages &<br/>UPI / Card Payment Gateway"]
     end
 
-    subgraph AdminUI["3B. Store Owner / Clinic Admin View"]
-        A1["Overview Analytics &<br/>Daily Revenue KPIs"]
-        A2["Medicine Inventory Manager<br/>(Batch, Expiry, +/- Stock)"]
-        A3["Quick GST Bill Generator<br/>(Auto Stock Deduction)"]
-        A4["Doctor OPD & Queue Control<br/>(+1 Live Token Increment)"]
-        A5["Chemists & Staff Duty Control<br/>(Live Shift & Profile Manager)"]
-        A6["Inquiries & Bookings Manager<br/>(1-Click Live Ticket Replies)"]
+    subgraph AdminUI["3B. Store Admin Dashboard"]
+        A1["Inventory & Stock Manager"]
+        A2["OPD Queue & Status Controller"]
+        A3["GST Billing & Invoice Generator"]
     end
 
-    SC --> CTX
-    SD --> CTX
-    CTX <--> CustomerUI
-    CTX <--> AdminUI
+    ConfigLayer --> StateEngine
+    StateEngine <--> CustomerUI
+    StateEngine <--> AdminUI
 
 
+## 🔄 Live Billing & Customer Sync Flow
 
+mermaid
+sequenceDiagram
+    actor Owner as Store Owner
+    participant Admin as Admin Billing Panel
+    participant Store as React Context + localStorage
+    participant Customer as Customer Invoice Portal
 
-    sequenceDiagram
-    actor Owner as Store Owner / Chemist (Admin View)
-    participant Engine as React Context + localStorage
-    actor Patient as Patient / Customer (Customer View)
-
-    Note over Owner,Patient: Flow 1: Live GST Billing & Customer A4 Invoice Download
-    Owner->>Engine: Select medicines, patient mobile & dispensing chemist
-    Engine->>Engine: Generate sequential Invoice ID (e.g., INV-2026-1045)
-    Engine->>Engine: Auto-deduct sold quantity from live Medicine Stock
-    Patient->>Engine: Search by Invoice ID or Mobile Number in Invoice Portal
-    Engine-->>Patient: Render Indian Pharmacy GST Tax Invoice
-    Patient->>Patient: Print / Save clean 1-Page A4 PDF (@media print)
-
-    Note over Owner,Patient: Flow 2: Live Stock Toggle & Salt-Substitute Suggestion
-    Owner->>Engine: Toggle "Dolo 650" to Out of Stock
-    Engine-->>Patient: Display "Out of Stock" + auto-suggest in-stock "Calpol 650"
-
-    Note over Owner,Patient: Flow 3: Live Doctor OPD & Inquiry Response
-    Owner->>Engine: Set Dr. Verma to "Sitting Now" (+1 Token) & reply to inquiry
-    Engine-->>Patient: Update live OPD badge, queue token & inquiry ticket status
-
-
-
-
-
+    Owner->>Admin: Add medicines & generate GST bill
+    Admin->>Store: Save invoice & deduct stock quantity
+    Store-->>Admin: Return generated Invoice ID (e.g. INV-2026-1042)
+    Customer->>Store: Search by Invoice ID or Mobile Number
+    Store-->>Customer: Load itemized GST bill details
+    Customer->>Customer: Export / Print 1-Page A4 Tax Invoice
