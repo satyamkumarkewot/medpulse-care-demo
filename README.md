@@ -181,10 +181,10 @@ Add screenshots of the running application here. For example:
 ## 📸 Screenshots
 
 ### Customer Dashboard
-![Customer Dashboard](docs/screenshots/customer-dashboard.png)
+![Customer Dashboard](docs/customer-dashboard.png)
 
 ### Admin Dashboard
-![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+![Admin Dashboard](docs/admin-dashboard.png)
 ```
 
 Only include screenshots that are actually present in the repository.
