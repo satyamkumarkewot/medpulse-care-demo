@@ -177,7 +177,7 @@ These are possible next steps, not features claimed as already implemented:
 
 Add screenshots of the running application here. For example:
 
-```markdown
+markdown
 ## 📸 Screenshots
 
 ### Customer Dashboard
@@ -185,7 +185,7 @@ Add screenshots of the running application here. For example:
 
 ### Admin Dashboard
 ![Admin Dashboard](docs/admin-dashboard.png)
-```
+
 
 Only include screenshots that are actually present in the repository.
 
