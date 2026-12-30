@@ -178,7 +178,12 @@ These are possible next steps, not features claimed as already implemented:
 Add screenshots of the running application here. For example:
 
 ```markdown
+## 📸 Screenshots
+
+### Customer Dashboard
 ![Customer Dashboard](docs/screenshots/customer-dashboard.png)
+
+### Admin Dashboard
 ![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 ```
 
