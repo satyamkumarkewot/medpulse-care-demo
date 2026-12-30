@@ -1,94 +1,295 @@
-# 🏥 MedPulse Care — White-Label Pharmacy & Polyclinic SaaS Platform (Interactive MVP)
+<div align="center">
 
-**MedPulse Care** is an all-in-one, white-label healthcare storefront and pharmacy operations prototype built for neighborhood medical stores and polyclinics. It bridges the everyday gap between local pharmacies/clinics and patients—eliminating repeated phone calls to check medicine stock, wasted clinic visits when doctors are unavailable, and misplaced paper tax bills—while giving store owners a real-time operations dashboard.
+# 🏥 MedPulse Care
 
-![React](https://img.shields.io/badge/React-18+-0F766E?style=flat-square&logo=react)
-![Vite](https://img.shields.io/badge/Vite-Bundler-0F766E?style=flat-square&logo=vite)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-UI-0F766E?style=flat-square&logo=tailwindcss)
-![State](https://img.shields.io/badge/State-Context_API_%2B_LocalStorage-0F766E?style=flat-square)
-![Print Ready](https://img.shields.io/badge/Tax_Invoice-1--Page_A4_Print_Ready-0F766E?style=flat-square)
-![License](https://img.shields.io/badge/License-All_Rights_Reserved-slate?style=flat-square)
+### Smart Healthcare. Simplified Experience.
 
----
+**A Modern Pharmacy & Polyclinic Management Platform**
 
-## 📑 Table of Contents
-1. [Problem Statement & Solution Matrix](#-problem-statement--solution-matrix)
-2. [System Architecture Diagram](#-system-architecture-diagram)
-3. [Live Data-Sync Workflow (Sequence Diagram)](#-live-data-sync-workflow-sequence-diagram)
-4. [Data Schema & Entity Relationship Diagram](#-data-schema--entity-relationship-diagram)
-5. [Complete Feature Breakdown](#-complete-feature-breakdown)
-   - [Customer Storefront (8 Modules)](#a-customer-storefront-8-modules)
-   - [Store Owner / Clinic Admin Panel (6 Tabs)](#b-store-owner--clinic-admin-panel-6-tabs)
-6. [Interactive Demo Walkthrough (Try It Live)](#-interactive-demo-walkthrough-try-it-live)
-7. [White-Label Configuration Architecture](#-white-label-configuration-architecture)
-8. [Project Folder Structure](#-project-folder-structure)
-9. [Getting Started Locally](#-getting-started-locally)
-10. [Production Roadmap](#-production-roadmap)
-11. [Copyright & Demo Disclaimer](#-copyright--demo-disclaimer)
+A unified digital healthcare experience designed to connect patients, pharmacies, and clinics through an intuitive and interactive platform.
+
+<br/>
+
+[🌐 Live Demo](https://medpulse-care-demo-seven.vercel.app/) · [📂 GitHub Repository](https://github.com/satyamkumarkewot/medpulse-care-demo)
+
+<br/>
+
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6-646CFF?style=for-the-badge&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES6+-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
+![Status](https://img.shields.io/badge/Status-Interactive_Demo-success?style=for-the-badge)
+
+</div>
 
 ---
 
-## 🎯 Problem Statement & Solution Matrix
+## 📌 Overview
 
-Local pharmacies and polyclinics often rely on manual registers or disconnected billing software, creating daily friction for patients and counter staff:
+**MedPulse Care** is an interactive healthcare management platform built to simplify everyday operations for local pharmacies and polyclinics.
 
-| Real-World Problem | How MedPulse Care Solves It |
-| :--- | :--- |
-| Customers call repeatedly asking *"Dawai available hai kya?"* | **Live Medicine Search** with autocomplete dropdown, real-time stock badges (`In Stock`, `Low Stock`, `Out of Stock`), and an **Ask Pharmacist** ticket drawer. |
-| Customers leave empty-handed when a specific brand is out of stock | **Automatic Salt-Substitute Engine** detects out-of-stock items and immediately suggests in-stock generic/same-salt alternatives. |
-| Patients visit clinics without knowing doctor shifts or queue length | **Today's Doctor Schedule & Live OPD Board** displaying `Sitting Now` status, Morning/Evening shifts, and live running queue token numbers. |
-| Lost paper bills during insurance claims or doctor follow-ups | **Online GST Tax Invoice Lookup** with 1-click **Single-Page A4 PDF/Print** generation and WhatsApp sharing. |
-| No visibility into who is dispensing medicines at the pharmacy counter | **On-Duty Chemists Directory & Profile Modal** showing verified State Pharmacy Council Reg. Nos., qualifications, shifts, and direct contact actions. |
-| Scattered diagnostic bookings and manual payment tracking | **Selectable Lab Checkup Packages** with an integrated **Indian UPI / Card / NetBanking Demo Checkout** synced to Admin revenue stats. |
+Traditional healthcare services often involve repeated phone calls to check medicine availability, uncertainty about doctor schedules, manual billing processes, and disconnected patient services.
+
+MedPulse Care brings these experiences together in one digital platform.
+
+It provides two primary experiences:
+
+- **Customer Storefront:** Helps patients explore medicines, check availability, view doctors' schedules, book OPD tokens, and access invoices.
+- **Admin Dashboard:** Helps pharmacy and clinic operators manage inventory, doctor schedules, OPD queues, billing, and operational information.
+
+The project is currently an interactive MVP/demo built with React and browser-based state persistence.
 
 ---
 
-## 🏗️ System Architecture Diagram
+## ✨ Key Features
 
-MedPulse Care uses a Single Source of Truth frontend architecture powered by React Context and `localStorage`. Switching between the Customer Storefront and Store Admin Panel updates the entire application state instantaneously without external backend latency.
+### 👨‍⚕️ Customer Experience
 
-mermaid
+| Feature | Description |
+|---|---|
+| 💊 Medicine Search | Search medicines with autocomplete and stock availability indicators. |
+| 🔄 Medicine Alternatives | Suggests available alternatives based on matching salt information. |
+| 🩺 Doctor Directory | Explore available doctors and their schedules. |
+| 📅 OPD Booking | Interactive appointment and token-booking experience. |
+| 📊 Live OPD Board | View doctor availability and running queue information. |
+| 🧾 Invoice Lookup | Search sample invoices using invoice details. |
+| 🖨️ PDF / Print Invoice | Generate printable A4 invoice documents. |
+| 💬 Ask Pharmacist | Submit medicine-related enquiries through an interactive interface. |
+
+### 🏪 Pharmacy & Clinic Admin
+
+| Feature | Description |
+|---|---|
+| 📦 Inventory Management | Manage medicine records and stock quantities. |
+| 📉 Stock Monitoring | Identify low-stock and out-of-stock medicines. |
+| 👨‍⚕️ Doctor Management | Manage doctor information and availability. |
+| 🎫 OPD Queue Management | Monitor and control patient queue information. |
+| 🧾 GST Billing | Generate and manage demo tax invoices. |
+| 📈 Revenue Overview | View sample revenue and operational statistics. |
+| 💊 Stock Synchronization | Reflect inventory changes across customer-facing views. |
+
+### 💳 Demo Checkout
+
+- Interactive diagnostic package selection.
+- Demo payment interface.
+- UPI, Card and NetBanking checkout options.
+- Sample checkout and revenue information.
+
+**Note:** Payment options are simulated for demonstration and do not process real transactions.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| React 19 | Component-based user interface |
+| JavaScript (ES6+) | Application logic |
+| Vite 6 | Development server and build tool |
+| Tailwind CSS 4 | Styling and responsive UI |
+| Lucide React | Icons |
+| React Context API | Global application state |
+| Browser localStorage | Demo data persistence |
+| Vercel | Deployment and hosting |
+
+---
+
+## 🏗️ Application Architecture
+
+MedPulse Care follows a frontend-based architecture with a centralized state management approach.
+
+```mermaid
 flowchart TD
-    subgraph ConfigLayer["1. White-Label & Seed Data Layer"]
-        SC["src/config/storeConfig.js<br/>(Store Name, Tagline, GSTIN, DL No., Hours)"]
-        SD["src/data/seedData.js<br/>(20+ Medicines, Doctors, Chemists, Sample Invoices)"]
-    end
+    A[Configuration & Sample Data] --> B[React Application]
+    B --> C[React Context API]
+    C <--> D[Browser localStorage]
+    C --> E[Customer Storefront]
+    C --> F[Admin Dashboard]
+    E --> G[Medicine Search]
+    E --> H[Doctor & OPD]
+    E --> I[Invoice Portal]
+    F --> J[Inventory Management]
+    F --> K[Queue Management]
+    F --> L[Billing & Reports]
+```
 
-    subgraph StateEngine["2. Unified State & Persistence Engine"]
-        CTX["React Context Provider<br/>(Global Actions, Billing & Live Filters)"]
-        LS[("Browser localStorage<br/>(Persistent State + Reset Demo Utility)")]
-        CTX <--> LS
-    end
+### How It Works
 
-    subgraph CustomerUI["3A. Customer Storefront View"]
-        C1["Hero Live Medicine Search &<br/>Same-Salt Substitute Suggestions"]
-        C2["Live Doctor OPD Board &<br/>Online Token Booking"]
-        C3["Online GST Invoice Lookup &<br/>1-Page A4 Print Portal"]
-    end
+1. Sample data is loaded through application configuration and data files.
+2. React Context manages shared application state.
+3. Browser localStorage preserves supported demo changes.
+4. Customer and admin interfaces use the centralized state.
+5. Changes made through supported admin operations can be reflected in the customer interface.
 
-    subgraph AdminUI["3B. Store Admin Dashboard"]
-        A1["Inventory & Stock Manager"]
-        A2["OPD Queue & Status Controller"]
-        A3["GST Billing & Invoice Generator"]
-    end
+---
 
-    ConfigLayer --> StateEngine
-    StateEngine <--> CustomerUI
-    StateEngine <--> AdminUI
+## 🔄 Example Workflow
 
+**Medicine Inventory & Billing Workflow**
 
-## 🔄 Live Billing & Customer Sync Flow
-
-mermaid
+```mermaid
 sequenceDiagram
-    actor Owner as Store Owner
-    participant Admin as Admin Billing Panel
-    participant Store as React Context + localStorage
-    participant Customer as Customer Invoice Portal
+    participant A as Admin
+    participant S as Application State
+    participant C as Customer
 
-    Owner->>Admin: Add medicines & generate GST bill
-    Admin->>Store: Save invoice & deduct stock quantity
-    Store-->>Admin: Return generated Invoice ID (e.g. INV-2026-1042)
-    Customer->>Store: Search by Invoice ID or Mobile Number
-    Store-->>Customer: Load itemized GST bill details
-    Customer->>Customer: Export / Print 1-Page A4 Tax Invoice
+    A->>S: Update medicine inventory
+    S->>S: Persist demo state
+    C->>S: Search for medicine
+    S-->>C: Return updated availability
+    A->>S: Generate invoice
+    S-->>A: Save invoice information
+    C->>S: Search invoice
+    S-->>C: Display invoice details
+```
+
+---
+
+## 📸 Screenshots
+
+Explore the live application to see the customer storefront and admin dashboard.
+
+**Live Preview:**  
+https://medpulse-care-demo-seven.vercel.app/
+
+> Screenshots can be added here as the project UI evolves.
+
+---
+
+## 🚀 Getting Started
+
+Follow these steps to run MedPulse Care locally.
+
+### Prerequisites
+
+Make sure you have installed:
+
+- Node.js (LTS recommended)
+- npm
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/satyamkumarkewot/medpulse-care-demo.git
+```
+
+### 2. Navigate to the Project
+
+```bash
+cd medpulse-care-demo
+```
+
+### 3. Install Dependencies
+
+```bash
+npm install
+```
+
+### 4. Start Development Server
+
+```bash
+npm run dev
+```
+
+### 5. Open in Browser
+
+Visit the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:5173
+```
+
+### Production Build
+
+To create an optimized production build:
+
+```bash
+npm run build
+```
+
+To preview the production build locally:
+
+```bash
+npm run preview
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+medpulse-care-demo/
+│
+├── docs/
+│
+├── src/
+│   ├── components/
+│   ├── config/
+│   ├── context/
+│   ├── data/
+│   ├── pages/
+│   └── ...
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+*Note: This is a high-level structural overview. Refer to the repository for the exact current file organization.*
+
+---
+
+## 🔮 Future Roadmap
+
+The following improvements are planned for future development:
+
+- [ ] Backend API integration.
+- [ ] Secure authentication and role-based access.
+- [ ] Database integration for persistent records.
+- [ ] Real-time inventory synchronization.
+- [ ] Actual payment gateway integration.
+- [ ] Secure patient and appointment management.
+- [ ] Multi-pharmacy and multi-clinic support.
+- [ ] Advanced analytics and reporting.
+- [ ] Automated notifications and reminders.
+- [ ] Production-grade security and data protection.
+
+---
+
+## ⚠️ Demo Disclaimer
+
+MedPulse Care is an educational and portfolio demonstration project.
+
+- The application currently uses sample/demo data.
+- Application state is managed on the frontend using React Context and localStorage.
+- Payment methods are simulated.
+- It is not connected to a production healthcare database.
+- It is not intended for real patient records, clinical decisions, or actual medical transactions.
+
+A production deployment would require secure backend services, authentication, database infrastructure, privacy controls, and appropriate healthcare compliance measures.
+
+---
+
+## 👨‍💻 Developer
+
+**Satyam Kumar Kewot**
+
+B.Tech Computer Science & Engineering  
+Full Stack Development | Software Engineering | AI & Technology
+
+- GitHub: [@satyamkumarkewot](https://github.com/satyamkumarkewot)
+- Project: [MedPulse Care](https://github.com/satyamkumarkewot/medpulse-care-demo)
+- Live Demo: [Visit MedPulse Care](https://medpulse-care-demo-seven.vercel.app/)
+
+---
+
+<div align="center">
+
+### Built with ❤️ and a vision to simplify digital healthcare.
+
+**MedPulse Care — Healthcare, Connected.**
+
+</div>
